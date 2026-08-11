@@ -1,11 +1,22 @@
 :root {
-  --bg: #0b0d10;
-  --bg-elev: #12161b;
-  --border: #232a33;
-  --text: #e7ecf3;
-  --muted: #98a4b3;
-  --accent: #6ea8fe;
-  --accent-soft: rgba(110, 168, 254, 0.12);
+  --bg: #070f14;
+  --bg-elev: #0d1a20;
+  --border: #1c3540;
+  --text: #e6f2f5;
+  --muted: #93aab5;
+
+  /* dual accent: blue leads, green supports */
+  --blue: #4d9dff;
+  --blue-deep: #1f6fd6;
+  --green: #35d6a4;
+  --green-deep: #12a37a;
+
+  --accent: var(--blue);
+  --accent-2: var(--green);
+  --accent-soft: rgba(77, 157, 255, 0.12);
+  --accent-2-soft: rgba(53, 214, 164, 0.12);
+  --gradient: linear-gradient(100deg, var(--blue) 0%, var(--green) 100%);
+
   --radius: 14px;
   --maxw: 1040px;
 
@@ -29,6 +40,26 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+}
+
+/* ambient blue/green wash behind the top of the page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      620px 420px at 12% -6%,
+      rgba(77, 157, 255, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      560px 380px at 88% 4%,
+      rgba(53, 214, 164, 0.14),
+      transparent 70%
+    );
 }
 
 a {
@@ -64,7 +95,7 @@ p {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(11, 13, 16, 0.72);
+  background: rgba(7, 15, 20, 0.78);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
@@ -72,6 +103,18 @@ p {
 
 .nav.scrolled {
   border-bottom-color: var(--border);
+}
+
+/* gradient hairline under the nav once scrolled */
+.nav.scrolled::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gradient);
+  opacity: 0.55;
 }
 
 .nav-inner {
@@ -96,7 +139,7 @@ p {
 }
 
 .brand span {
-  color: var(--accent);
+  color: var(--accent-2);
 }
 
 .nav-links {
@@ -120,11 +163,13 @@ p {
   border-radius: 999px;
   padding: 6px 14px;
   color: var(--text) !important;
-  background: var(--accent-soft);
+  background: var(--accent-2-soft);
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
 .nav-cta:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-2);
+  background: rgba(53, 214, 164, 0.2);
 }
 
 .nav-toggle {
@@ -158,6 +203,12 @@ p {
 .hero h1 {
   font-size: clamp(2.4rem, 6vw, 3.6rem);
   margin: 10px 0 8px;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* padding keeps descenders from clipping against the text-clip box */
+  padding-bottom: 0.06em;
 }
 
 .hero-title {
@@ -199,14 +250,22 @@ p {
 }
 
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #07101f;
+  background: var(--gradient);
+  border-color: transparent;
+  color: #04121a;
   font-weight: 600;
+}
+
+.btn.primary:hover {
+  filter: brightness(1.08);
 }
 
 .btn.ghost {
   background: transparent;
+}
+
+.btn.ghost:hover {
+  border-color: var(--accent-2);
 }
 
 /* ---------- sections ---------- */
@@ -223,10 +282,14 @@ p {
 
 .section-head h2 {
   font-size: clamp(1.6rem, 3.5vw, 2rem);
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 2px solid transparent;
+  border-image: var(--gradient) 1;
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--accent-2);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -272,8 +335,8 @@ h3 {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  opacity: 0.7;
+  background: var(--accent-2);
+  opacity: 0.85;
 }
 
 /* ---------- about ---------- */
@@ -326,11 +389,17 @@ h3 {
 
 .tag {
   border: 1px solid var(--border);
-  background: var(--bg-elev);
+  background: var(--accent-soft);
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 0.84rem;
   color: var(--text);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.tag:hover {
+  border-color: var(--accent-2);
+  background: var(--accent-2-soft);
 }
 
 /* ---------- timeline ---------- */
@@ -352,7 +421,12 @@ h3 {
   top: 14px;
   bottom: -34px;
   width: 1px;
-  background: var(--border);
+  background: linear-gradient(
+    180deg,
+    var(--blue) 0%,
+    var(--green) 100%
+  );
+  opacity: 0.45;
 }
 
 .timeline-item:last-child::before {
@@ -368,6 +442,13 @@ h3 {
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--accent);
+  box-shadow: 0 0 0 3px rgba(77, 157, 255, 0.14);
+}
+
+/* the most recent role is marked in green to read as "current" */
+.timeline-item:first-child .timeline-marker {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(53, 214, 164, 0.16);
 }
 
 /* ---------- cards ---------- */
@@ -381,10 +462,26 @@ h3 {
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   border-radius: var(--radius);
   padding: 24px;
+  transition: border-color 0.18s ease;
+}
+
+/* gradient edge along the top of each card */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--gradient);
+}
+
+.card:hover {
+  border-color: var(--accent-2);
 }
 
 .card .tags {
@@ -415,14 +512,16 @@ h3 {
 .contact-label {
   width: 90px;
   flex-shrink: 0;
-  color: var(--muted);
+  color: var(--accent-2);
   font-size: 0.82rem;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 /* ---------- footer ---------- */
 .footer {
+  position: relative;
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 32px 24px 48px;
@@ -433,6 +532,16 @@ h3 {
   color: var(--muted);
   font-size: 0.86rem;
   border-top: 1px solid var(--border);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 72px;
+  height: 2px;
+  background: var(--gradient);
 }
 
 /* ---------- responsive ---------- */
